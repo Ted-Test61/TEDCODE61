@@ -11,12 +11,36 @@ Bu bölüm 8.2 sürümünün üzerine yapılan bakımın sonucudur. Aşağıdaki
 - **12 oyun regresyon testi:** 9/10 payload, değişmeyen üç oyun kanıtı, çift gönderim engeli, 15 saniye sınırı, geç yanıt, sayfa yaşam döngüsü, robot zamanlayıcıları ve komut öğelerinin korunması. Aynı testlerin 7'si önceki oyun betiğinde başarısızdı.
 - **7 kaydırma performans testi:** kararlı kaydırma karelerinde öğe geometrisi okunmaması, ölçümlerden önce DOM yazılmaması, ekran dışı bölümde RAF başlatılmaması, olayların bir karede birleştirilmesi, boyut/sekme/hareket tercihi değişimleri.
 - Masaüstü Chromium'da üç sahnenin geçişi, oyun bölümünden geri kaydırma ve hareketi azalt tercihi kontrol edildi. Hareket azaltıldığında üç sahne görünür kaldı. Bu, kullanıcının Safari cihazında kare hızı ölçümü değildir; belirli bir cihazdaki donmanın tek sebebi kanıtlanmış sayılmaz.
-- **44 izole PostgreSQL kontrolü:** ayrı teslim edilen 5–10 sınıf SQL'inin iki RPC ve iki tablo kuralını genişletmesi, mevcut kayıt/deadline/RLS/izinlerin korunması, tekrar çalıştırma ve bilinmeyen özel kuralda tüm işlemin geri alınması. Canlı Supabase'e uygulanmadı; canlı 9/10 kayıt kabulü henüz doğrulanmadı.
+- **44 izole PostgreSQL kontrolü:** ayrı teslim edilen 5–10 sınıf SQL'inin iki RPC ve iki tablo kuralını genişletmesi, mevcut kayıt/deadline/RLS/izinlerin korunması, tekrar çalıştırma ve bilinmeyen özel kuralda tüm işlemin geri alınması. Bu testler canlı geçişten önce yalnızca sentetik yerel verilerle yapıldı. Daha sonra tamamlanan canlı geçişin ayrı doğrulaması aşağıdadır.
 - 92 statik kaynak ve 173 CSP/SRI kontrolü geçti. Yayın kapısı 50 public dosya ve 247 yerel kaynağı doğruladı.
 
 `config.js`, Supabase projesi, öğretmen hesapları ve kayıt alanları korunmuştur. SQL dosyası ve sentetik test ortamları web yayın çıktısına dahil değildir.
 
-## Mevcut sistemle uyum
+## 8.2.1 canlı yayın ve veritabanı geçişi — 7 Aralık 2026
+
+PR #2, `c38ce8679340d923ed62341a00c7e0e7e4865048` commit'iyle birleştirildi. [GitHub Actions çalışması 47776771660](https://github.com/Ted-Test61/TEDCODE61/actions/runs/47776771660) başarıyla tamamlandı; build 7 saniye, deploy 14 saniye sürdü. Canlı ana sayfada 8.2.1 kaynak sürümü ve `/basvuru/` sayfasında 5, 6, 7, 8, 9, 10 seçenekleri görüldü.
+
+Kullanıcının açık talimatı üzerine mevcut Supabase projesinde incelenmiş `TEDKOD_5_10_Sinif_Guncellemesi.sql` çalıştırıldı. Çalıştırılan SQL ile incelenen dosyanın tam satır yorumları dışındaki normalize kodu karşılaştırıldı: uzunluk **8317**, FNV özeti **`e6139c97`**. Öncesinde sınıf kısıtlarının 5–8 olduğu, sonrasında her iki tablo ve kayıt işlevinde 5–10 kuralının bulunduğu sistem kataloglarından doğrulandı.
+
+| Tablo / kayıt işlevi | Önceki 5–8 tablo ve RPC kuralı | Sonraki 5–10 tablo ve RPC kuralı | RLS | `SECURITY DEFINER` |
+| --- | --- | --- | --- | --- |
+| `applications` / `submit_application` | İkisi de `true` | İkisi de `true` | Önce ve sonra `true` | Önce ve sonra `true` |
+| `arena_winners` / `submit_arena_win` | İkisi de `true` | İkisi de `true` | Önce ve sonra `true` | Önce ve sonra `true` |
+
+Geçiş öncesi ve sonrasında aşağıdaki özetler aynı kaldı:
+
+| İşlev | İşlev metadata özeti | Sınıf deseni dışındaki normalize kaynak özeti |
+| --- | --- | --- |
+| `submit_application` | `69ece52723c79e299921f1b3e464ea5f` | `28c8bb1a0b3c81a79ddaa1857b650415` |
+| `submit_arena_win` | `89e951ad68827e31c311fbcdecc3fb64` | `9ea7e74e4bc3f522739c35b8ad149b68` |
+
+Bu karşılaştırmada işlev metadatasında veya sınıf kontrolü dışındaki işlev kaynağında değişiklik gözlenmedi. [Kaydedilmiş salt okunur doğrulama sorgusu](https://supabase.com/dashboard/project/psyafsknplxfeeedwmqp/sql/9bf14361-d57e-4322-a373-e657cc6af718), ilgili projeye erişimi olan hesapla yeniden çalıştırılabilir. Sorgu öğrenci satırlarını veya işlev gövdelerini göstermez.
+
+**Canlı doğrulamanın sınırı:** geçiş şema değişikliği yaptı; öğrenci verisi sorgulanmadı ve gerçek ya da sentetik başvuru/oyun kaydı oluşturulmadı. Doğrulama, katalogdaki tablo ve işlev kurallarını kapsar. Canlı RPC üzerinden 9/10. sınıf için kayıt oluşturma ve başarı yanıtı alma işlemi uçtan uca denenmedi. Yerel 44 testin sonuçları canlı kayıt testi olarak sunulmaz. RLS bayraklarının açık kalması da bütün erişim politikalarının farklı kullanıcı rollerinde yeniden denendiği anlamına gelmez.
+
+## Mevcut sistemle uyum — önceki 8.2 incelemesi
+
+Bu bölüm 8.2 yayınından önceki kaynak incelemesinin tarihsel kaydıdır. Sonradan uygulanan 8.2.1 sınıf geçişi yukarıda ayrıca belgelenmiştir.
 
 İncelenen kaynak: `Ted-Test61/TEDCODE61`, commit `818cc1f2ddb56bc2aba5f1daa21b49f3dab68f1b`.
 

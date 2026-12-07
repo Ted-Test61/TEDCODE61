@@ -8,11 +8,17 @@ Bu paket `Ted-Test61/TEDCODE61` deposundaki siteyi yeniler. HTML, CSS ve JavaScr
 
 - `config.js` canlı depodan alınan dosyayla bayt düzeyinde aynıdır. Mevcut Supabase projesi ve yayımlanabilir bağlantı anahtarı kullanılır.
 - `assets/shared.js`, `assets/admin.js` ve `assets/admin-games.js` oturum ve çıkış güvenliği için güncellenmiştir. Tablolar, mevcut öğretmen hesapları, soru/yanıt alanları ve RPC sözleşmeleri korunur. Güncellemeden sonra öğretmenler bir kez yeniden giriş yapar.
-- Başvuru ve oyun kayıtlarında sınıf seçenekleri **5, 6, 7, 8, 9 ve 10** olarak genişletilmiştir. Önceki veritabanı 5–8 aralığını kullanıyorsa, 9/10 kayıtlarının kabulü için ayrıca hazırlanan `TEDKOD_5_10_Sinif_Guncellemesi.sql` Supabase SQL Editor'de çalıştırılmalıdır. SQL bu web deposuna/yayın çıktısına eklenmez; ön yüzün yayımlanması veritabanı kuralını kendiliğinden değiştirmez.
+- Başvuru ve oyun kayıtlarında sınıf seçenekleri **5, 6, 7, 8, 9 ve 10** olarak genişletilmiştir. **7 Aralık 2026'da canlı Supabase projesine 5–10 sınıf geçişi uygulanmıştır.** `applications` ve `arena_winners` tablolarının sınıf kuralları ile `submit_application` ve `submit_arena_win` RPC doğrulamaları, geçiş sonrasında ayrı ayrı kontrol edilmiştir; dört kontrol de 5–10 desteğini doğrulamıştır. SQL bu web deposuna/yayın çıktısına eklenmez.
 - TEDKOD öğrenci seçmelerinin son başvuru değeri **11 Aralık 2026 Cuma, Türkiye saatiyle 23.59.59** olarak korunmuştur. Ekran `config.js` değerini okur; mevcut sunucu fonksiyonu ayrıca tarih denetimi yapar.
 - Öğretmen sayfalarının eski ortak görünüm bağımlılığı `assets/admin-base.css` adıyla korunur.
 
+Canlı geçiş yalnızca tanınan sınıf kurallarını genişletti. Her iki tabloda RLS, her iki kayıt işlevinde `SECURITY DEFINER` açık kaldı. İşlev metadata özetleri ve sınıf kontrolü dışındaki kaynak özetleri geçiş öncesiyle aynıydı. [Kaydedilmiş salt okunur doğrulama sorgusu](https://supabase.com/dashboard/project/psyafsknplxfeeedwmqp/sql/9bf14361-d57e-4322-a373-e657cc6af718), ilgili Supabase projesine erişimi olan hesapla açılabilir; ayrıntılar `TEST_SONUCLARI.md` içindedir.
+
+Bu canlı kontrol sistem katalogları üzerinden yapıldı. Öğrenci satırları okunmadı, gerçek veya sentetik öğrenci kaydı gönderilmedi. Canlı veritabanının sınıf kuralları doğrulandı; 9/10. sınıf için gerçek kayıt oluşturup başarı yanıtı alma akışı canlı sistemde uçtan uca denenmedi.
+
 ## 8.2.1 bakım güncellemesi
+
+Kod güncellemesi PR #2 ile `c38ce8679340d923ed62341a00c7e0e7e4865048` commit'inde birleştirildi ve [GitHub Actions yayını](https://github.com/Ted-Test61/TEDCODE61/actions/runs/47776771660) başarıyla tamamlandı. Canlı ana sayfada 8.2.1 kaynak sürümü, `/basvuru/` sayfasında 5–10. sınıf seçenekleri görüldü. Yukarıdaki veritabanı geçişi, bu ön yüz yayınından sonra ayrıca tamamlandı.
 
 Ana sayfa kaydırma döngüsü artık her karede öğe konumu okumaz; ölçümler boyut veya yerleşim değiştiğinde yenilenir. Hero ve anlatım bölümü ekran dışındayken kaydırma animasyonu durur. Büyük görsel filtresi ve sabit menünün arka plan bulanıklığı kaldırılarak çizim yükü azaltılmıştır. Tasarım, üç anlatım sahnesi ve hareketi azalt seçeneği korunur.
 
