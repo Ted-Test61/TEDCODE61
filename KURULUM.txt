@@ -1,0 +1,30 @@
+TEDKOD - .HTML UZANTISIZ SAYFA ADRESLERI
+=====================================
+
+KULLANIM:
+1) Bu ZIP'in icindeki DOSYA VE KLASORLERI GitHub TEDCODE61 deposunun KOK dizinine aynen yerlestirin.
+2) index.html, hakkimizda.html, basvuru.html, gizlilik.html ve sitemap.xml eski dosyalarin UZERINE yazilsin.
+3) Yenileri: hakkimizda/index.html, basvuru/index.html, gizlilik/index.html. Klasor yapisini BOZMAYIN.
+4) GitHub Actions > Deploy static content to Pages isleminin basarili oldugunu kontrol edin.
+
+YENI ADRESLER:
+https://konferanstakip.com/
+https://konferanstakip.com/hakkimizda/
+https://konferanstakip.com/basvuru/
+https://konferanstakip.com/gizlilik/
+
+ESKI ADRESLER:
+https://konferanstakip.com/hakkimizda.html
+https://konferanstakip.com/basvuru.html
+https://konferanstakip.com/gizlilik.html
+Bu adresler yeni URL'lere tarayici uzerinden yonlendirilir (server-side 301 DEĞIL).
+
+GOOGLE SEARCH CONSOLE:
+- sitemap.xml dosyasi guncellenir; daha once eklenen site haritasini tekrar gondermek yeterlidir.
+- URL Denetimi ile yeni /hakkimizda/ adresini inceleyin ve dizine ekleme istegi gonderin.
+- Google'in eski adreslerden yeni adreslere gecmesi zaman alabilir.
+
+VERITABANI / OGRETMEN PANELI:
+- Supabase, config.js, assets, oyunlar, ogretmen paneli degistirilmedi.
+- Admin adresi aynen https://konferanstakip.com/admin/ olarak kalir.
+- GitHub Pages sunucu 301 yonlendirmesi yapmaz; bu uyumluluk JS ve meta refresh ile saglanir.
