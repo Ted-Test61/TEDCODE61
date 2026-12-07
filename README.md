@@ -1,4 +1,4 @@
-# TEDKOD 8.2 — TED Trabzon Kod Takımı
+# TEDKOD 8.2.1 — TED Trabzon Kod Takımı
 
 7 Aralık 2026 tarihinde hazırlanan öğrenci sitesi. Yayın adresi: [konferanstakip.com](https://konferanstakip.com/).
 
@@ -8,11 +8,17 @@ Bu paket `Ted-Test61/TEDCODE61` deposundaki siteyi yeniler. HTML, CSS ve JavaScr
 
 - `config.js` canlı depodan alınan dosyayla bayt düzeyinde aynıdır. Mevcut Supabase projesi ve yayımlanabilir bağlantı anahtarı kullanılır.
 - `assets/shared.js`, `assets/admin.js` ve `assets/admin-games.js` oturum ve çıkış güvenliği için güncellenmiştir. Tablolar, mevcut öğretmen hesapları, soru/yanıt alanları ve RPC sözleşmeleri korunur. Güncellemeden sonra öğretmenler bir kez yeniden giriş yapar.
-- **Bu ön yüz güncellemesi için Supabase SQL çalıştırılmaz.** Pakette bir veritabanı göçü bulunmaz.
+- Başvuru ve oyun kayıtlarında sınıf seçenekleri **5, 6, 7, 8, 9 ve 10** olarak genişletilmiştir. Önceki veritabanı 5–8 aralığını kullanıyorsa, 9/10 kayıtlarının kabulü için ayrıca hazırlanan `TEDKOD_5_10_Sinif_Guncellemesi.sql` Supabase SQL Editor'de çalıştırılmalıdır. SQL bu web deposuna/yayın çıktısına eklenmez; ön yüzün yayımlanması veritabanı kuralını kendiliğinden değiştirmez.
 - TEDKOD öğrenci seçmelerinin son başvuru değeri **11 Aralık 2026 Cuma, Türkiye saatiyle 23.59.59** olarak korunmuştur. Ekran `config.js` değerini okur; mevcut sunucu fonksiyonu ayrıca tarih denetimi yapar.
 - Öğretmen sayfalarının eski ortak görünüm bağımlılığı `assets/admin-base.css` adıyla korunur.
 
-## 8.2 sürümündeki arayüz
+## 8.2.1 bakım güncellemesi
+
+Ana sayfa kaydırma döngüsü artık her karede öğe konumu okumaz; ölçümler boyut veya yerleşim değiştiğinde yenilenir. Hero ve anlatım bölümü ekran dışındayken kaydırma animasyonu durur. Büyük görsel filtresi ve sabit menünün arka plan bulanıklığı kaldırılarak çizim yükü azaltılmıştır. Tasarım, üç anlatım sahnesi ve hareketi azalt seçeneği korunur.
+
+Başvuru isteği 25 saniye, oyun kaydı ve pano isteği 15 saniye içinde yanıt vermezse arayüz yeniden kullanılabilir hâle gelir. Yanıtlar/çözüm korunur; otomatik tekrar gönderim yapılmaz. Süre aşımı sunucuda tamamlanmış bir kaydı geri almaz; bu nedenle ekran kayıt durumunun doğrulanamadığını açıklar ve yeniden göndermeden önce öğretmene kontrol ettirmeyi önerir. Sayfadan ayrılıp dönme ve gizli sekmede robot çalışması için takılı kalan durumlar da düzeltilmiştir.
+
+## Arayüz
 
 Ana sayfada üç boyutlu robot görseli, kaydırmayla değişen anlatım sahneleri, öğrenciye yönelik kısa yönlendirmeler, proje rehberi ve fikir örnekleri bulunur. Robot görseli `assets/tedkod-robot-3d.png` dosyasıdır; sayfa WebGL veya haricî bir 3B motor gerektirmez.
 
