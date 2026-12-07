@@ -3,8 +3,11 @@
   'use strict';
   function init() {
     const stage = document.getElementById('arena-stage');
-    if (!stage) return;
+    if (!stage || stage.dataset.gamesInitialized === 'true') return;
+    stage.dataset.gamesInitialized = 'true';
     const $ = id => document.getElementById(id);
+    const supportedGrades = [5, 6, 7, 8, 9, 10];
+    const requestTimeoutMs = 15000;
     const names = {pattern:'Örüntü Avcısı', maze:'Robot Rotası', matrix:'Mantık Matrisi'};
     const descriptions = {
       pattern:'Gizli kuralı bul. Cevabını seç, düşünceni bir sonraki örüntüye taşı.',
@@ -44,6 +47,27 @@
       cells:[],fixed:new Set(),notes:[],selected:'A',pencil:false,matrixMoves:0
     };
     let originButton=null, boardRequest=0, runTimer=null, clockTimer=null, clockStarted=0, elapsed=0;
+    let pendingBoard = null;
+
+    // A stalled request must not leave every game control disabled forever.
+    // Abort where the SDK supports it; a timeout is never treated as a saved win.
+    function requestRpc(name, args) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      let timer;
+      const request = Promise.resolve().then(() => {
+        const core = window.TEDKOD;
+        if (!core || typeof core.client !== 'function') throw new Error('CLIENT_UNAVAILABLE');
+        const result = core.client().rpc(name, args);
+        return controller && typeof result?.abortSignal === 'function' ? result.abortSignal(controller.signal) : result;
+      });
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          reject(new Error('REQUEST_TIMEOUT'));
+          controller?.abort();
+        }, requestTimeoutMs);
+      });
+      return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
+    }
 
     function element(tag,className,text) {
       const node=document.createElement(tag);
@@ -228,13 +252,21 @@
       }
     }
     function renderQueue(){
-      const queue=$('arena-command-queue');if(!queue)return;queue.replaceChildren();
-      if(!state.queue.length)queue.append(element('p','arena-empty-code','İlk yön komutunu ekle. Robotun izleyeceği yol burada oluşacak.'));
-      state.queue.forEach((move,index)=>{
-        const token=button(directionGlyphs[move],'arena-command',()=>editQueue(()=>state.queue.splice(index,1)));
-        token.dataset.commandIndex=String(index);token.setAttribute('aria-label',`${index+1}. komut: ${directionNames[move]}; kaldır`);
+      const queue=$('arena-command-queue');if(!queue)return;
+      const commands=state.queue.join('');
+      if(queue.dataset.commands!==commands){
+        queue.replaceChildren();
+        if(!state.queue.length)queue.append(element('p','arena-empty-code','İlk yön komutunu ekle. Robotun izleyeceği yol burada oluşacak.'));
+        state.queue.forEach((move,index)=>{
+          const token=button(directionGlyphs[move],'arena-command',()=>editQueue(()=>state.queue.splice(index,1)));
+          token.dataset.commandIndex=String(index);token.setAttribute('aria-label',`${index+1}. komut: ${directionNames[move]}; kaldır`);
+          token.append(element('small','',String(index+1)));queue.append(token);
+        });
+        queue.dataset.commands=commands;
+      }
+      queue.querySelectorAll('[data-command-index]').forEach(token=>{
+        const index=Number(token.dataset.commandIndex);
         token.classList.toggle('is-done',index<state.pc);token.classList.toggle('is-active',index===state.activeCommand);token.classList.toggle('is-collision',index===state.collision);
-        token.append(element('small','',String(index+1)));queue.append(token);
       });
       $('arena-queue-count').textContent=`${state.queue.length} / 100`;
       $('arena-run').disabled=state.running||!state.queue.length||state.manual;
@@ -278,7 +310,8 @@
     function runProgram(){
       if(state.game!=='maze'||state.screen!=='play'||state.running||state.manual||!state.queue.length)return;
       stopRun();prepareExecution();state.running=true;renderQueue();const token=state.session;
-      const tick=()=>{runTimer=null;if(token!==state.session||!state.running||state.screen!=='play'||document.hidden)return;
+      const tick=()=>{runTimer=null;if(token!==state.session||!state.running||state.screen!=='play')return;
+        if(document.hidden){stopRun();renderQueue();announce('Program duraklatıldı. Hazır olduğunda devam edebilirsin.');return;}
         const more=executeCommand();if(more&&token===state.session&&state.running)runTimer=setTimeout(tick,550);
       };tick();
     }
@@ -351,7 +384,7 @@
       if (fullName.length < 3 || fullName.length > 90 || !fullName.includes(' ') || /[<>\x00-\x1f\x7f]/.test(fullName)) {
         saveError('Adını ve soyadını birlikte yaz.', 'arena-full-name'); return;
       }
-      if (![5, 6, 7, 8].includes(grade)) { saveError('Sınıfını seç.', 'arena-grade'); return; }
+      if (!supportedGrades.includes(grade)) { saveError('5–10. sınıflar arasından sınıfını seç.', 'arena-grade'); return; }
       if (!/^[A-Z0-9]{1,4}$/.test(section)) { saveError('Şubeni 1–4 harf veya rakamla yaz. Örneğin: A.', 'arena-section'); return; }
       if (!$('arena-consent').checked) { saveError('Gizlilik bilgilendirmesini okuyup kutuyu işaretle.', 'arena-consent'); return; }
       if (navigator.onLine === false) { saveError('İnternet bağlantın kesilmiş görünüyor. Bağlandığında tekrar deneyebilirsin.'); return; }
@@ -364,9 +397,7 @@
       $('arena-save-error').textContent = '';
       setSaving(true);
       try {
-        const core = window.TEDKOD;
-        if (!core || typeof core.client !== 'function') throw new Error('CLIENT_UNAVAILABLE');
-        const {data, error} = await core.client().rpc('submit_arena_win', {p_payload: payload});
+        const {data, error} = await requestRpc('submit_arena_win', {p_payload: payload});
         if (error) throw error;
         if (!data || data.saved !== true) throw new Error('SAVE_NOT_CONFIRMED');
         if (session !== state.session) return;
@@ -387,17 +418,25 @@
           $('arena-save-result').hidden = false;
         } else if (/VALIDATION_ERROR|PUZZLE_NOT_SOLVED/.test(message)) {
           saveError('Sonucun doğrulanamadı. Bilgilerini kontrol et; gerekirse oyunu yeniden çöz.');
+        } else if (/REQUEST_TIMEOUT|AbortError/.test(message)) {
+          saveError('Sunucudan zamanında yanıt alınamadı. Kayıt durumu doğrulanamadı; bilgilerin ve çözümün burada duruyor. Bağlantını kontrol ederek yeniden deneyebilir veya öğretmenine sorabilirsin.');
         } else if (message.includes('SAVE_NOT_CONFIRMED')) {
           saveError('Sunucu kayıt onayı vermedi. Başarının kaydedildiğini öğretmeninden kontrol etmesini iste.');
         } else {
-          saveError('Kayıt tamamlanamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin. Bulmaca sonucun bu sayfada duruyor.');
+          saveError('Sunucudan kayıt onayı alınamadı. Bilgilerin ve çözümün burada duruyor. Bağlantını kontrol ederek tekrar deneyebilir veya kaydını öğretmeninden kontrol etmesini isteyebilirsin.');
         }
       } finally {
         if (session === state.session) setSaving(false);
       }
     }
 
-    async function loadBoard() {
+    function loadBoard() {
+      if (pendingBoard) return pendingBoard;
+      pendingBoard = fetchBoard().finally(() => { pendingBoard = null; });
+      return pendingBoard;
+    }
+
+    async function fetchBoard() {
       const request = ++boardRequest;
       const list = $('arena-board-list');
       const refresh = $('arena-board-refresh');
@@ -406,9 +445,7 @@
       list.setAttribute('aria-busy', 'true');
       refresh.disabled = true;
       try {
-        const core = window.TEDKOD;
-        if (!core || typeof core.client !== 'function') throw new Error('CLIENT_UNAVAILABLE');
-        const {data, error} = await core.client().rpc('arena_public_board');
+        const {data, error} = await requestRpc('arena_public_board');
         if (error) throw error;
         const rows = typeof data === 'string' ? JSON.parse(data) : data;
         if (!Array.isArray(rows)) throw new Error('INVALID_BOARD');
@@ -445,6 +482,14 @@
       }
     }
 
+    const gradeSelect = $('arena-grade');
+    supportedGrades.forEach(grade => {
+      if (!Array.from(gradeSelect.children).some(option => option.value === String(grade))) {
+        const option = element('option', '', `${grade}. sınıf`);
+        option.value = String(grade);
+        gradeSelect.append(option);
+      }
+    });
     document.querySelectorAll('[data-game]').forEach(control=>control.addEventListener('click',()=>choose(control.dataset.game,control)));
     document.querySelectorAll('[data-difficulty]').forEach(control=>control.addEventListener('click',()=>changeLevel(control.dataset.difficulty)));
     $('arena-exit').addEventListener('click',close);
@@ -458,7 +503,7 @@
       if(document.hidden){stopClock();if(state.game==='maze'&&state.screen==='play'){const wasRunning=state.running;stopRun();renderQueue();if(wasRunning)announce('Program duraklatıldı. Hazır olduğunda devam edebilirsin.');}}
       else startClock();
     });
-    window.addEventListener('pagehide',()=>{stopClock();if(state.game==='maze')stopRun();});
+    window.addEventListener('pagehide',()=>{stopClock();if(state.game==='maze'&&state.screen==='play')stopRun();});
     window.addEventListener('pageshow',()=>{if(state.screen==='play'){startClock();if(state.game==='maze')renderQueue();}});
     loadBoard();
   }

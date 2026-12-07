@@ -1,6 +1,20 @@
-# TEDKOD 8.2 — Doğrulama notları
+# TEDKOD 8.2.1 — Doğrulama notları
 
 Tarih: 7 Aralık 2026.
+
+## 8.2.1 sınıf ve performans güncellemesi
+
+Bu bölüm 8.2 sürümünün üzerine yapılan bakımın sonucudur. Aşağıdaki eski bölümler önceki sürümün kontrol kayıtlarıdır.
+
+- Başvuru ve oyun arayüzü 5–10. sınıfları destekler. Yerel tarayıcı önizlemesinde 9 ve 10 seçilerek başvurunun ikinci adımına geçildi; canlı kayıt gönderilmedi.
+- **11 başvuru liveness testi:** geçerli/geçersiz sınıflar, bekleyen istek, 25 saniye sınırı, geç dönen yanıt, BFCache/sayfadan ayrılma, hata sonrası alanların ve kontrollerin korunması. Gerçek betik, sentetik DOM ve sahte RPC kullanıldı.
+- **12 oyun regresyon testi:** 9/10 payload, değişmeyen üç oyun kanıtı, çift gönderim engeli, 15 saniye sınırı, geç yanıt, sayfa yaşam döngüsü, robot zamanlayıcıları ve komut öğelerinin korunması. Aynı testlerin 7'si önceki oyun betiğinde başarısızdı.
+- **7 kaydırma performans testi:** kararlı kaydırma karelerinde öğe geometrisi okunmaması, ölçümlerden önce DOM yazılmaması, ekran dışı bölümde RAF başlatılmaması, olayların bir karede birleştirilmesi, boyut/sekme/hareket tercihi değişimleri.
+- Masaüstü Chromium'da üç sahnenin geçişi, oyun bölümünden geri kaydırma ve hareketi azalt tercihi kontrol edildi. Hareket azaltıldığında üç sahne görünür kaldı. Bu, kullanıcının Safari cihazında kare hızı ölçümü değildir; belirli bir cihazdaki donmanın tek sebebi kanıtlanmış sayılmaz.
+- **44 izole PostgreSQL kontrolü:** ayrı teslim edilen 5–10 sınıf SQL'inin iki RPC ve iki tablo kuralını genişletmesi, mevcut kayıt/deadline/RLS/izinlerin korunması, tekrar çalıştırma ve bilinmeyen özel kuralda tüm işlemin geri alınması. Canlı Supabase'e uygulanmadı; canlı 9/10 kayıt kabulü henüz doğrulanmadı.
+- 92 statik kaynak ve 173 CSP/SRI kontrolü geçti. Yayın kapısı 50 public dosya ve 247 yerel kaynağı doğruladı.
+
+`config.js`, Supabase projesi, öğretmen hesapları ve kayıt alanları korunmuştur. SQL dosyası ve sentetik test ortamları web yayın çıktısına dahil değildir.
 
 ## Mevcut sistemle uyum
 

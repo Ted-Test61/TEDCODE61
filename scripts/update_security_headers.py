@@ -11,7 +11,7 @@ import json
 import re
 
 WEB = Path(__file__).resolve().parent.parent
-VERSION = '8.2.0'
+VERSION = '8.2.1'
 SDK_VERSION = '2.120.0'
 SDK_PATH = f'assets/vendor/supabase-{SDK_VERSION}.js'
 
@@ -22,7 +22,7 @@ def harden_html(text, relative_path):
     integrity = 'sha384-' + base64.b64encode(hashlib.sha384(vendor).digest()).decode()
     base = '../' if '/' in relative_path else './'
     text = text.replace('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', base + SDK_PATH)
-    text = re.sub(r'\?v=(?:7|8|8\.1\.0|8\.2\.0)(?=["\'])', '?v=' + VERSION, text)
+    text = re.sub(r'\?v=(?:7|8|8\.1\.0|8\.2\.0|8\.2\.1)(?=["\'])', '?v=' + VERSION, text)
     # SDK is exact-version, same-origin and integrity checked. Preserve defer.
     text = re.sub(
         r'<script\b[^>]*\bsrc=["\'][^"\']*assets/vendor/supabase-[^"\']+["\'][^>]*></script>',
