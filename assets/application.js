@@ -13,6 +13,7 @@
     let deadline;
     let countdownTimer;
     let pendingTimer;
+    let cancelPendingRequest = null;
     const motion = () => 'auto';
     const clean = value => String(value || '').trim().replace(/\s+/g, ' ');
 
@@ -63,7 +64,7 @@
         const name = clean(f.full_name.value);
         if (name.length < 3 || name.length > 90 || name.split(' ').length < 2 || /[<>\u0000-\u001f\u007f]/.test(name))
           return {message: 'Adını ve soyadını birlikte yaz.', field: f.full_name};
-        if (![5, 6, 7, 8].includes(Number(f.grade.value)))
+        if (![5, 6, 7, 8, 9, 10].includes(Number(f.grade.value)))
           return {message: 'Sınıf düzeyini seç.', field: f.grade};
         const section = f.section.value.trim().toLocaleUpperCase('tr-TR');
         if (!/^[A-Z0-9]{1,4}$/.test(section))
@@ -164,6 +165,32 @@
       });
     }
 
+    async function sendApplication(payload) {
+      const controller = new AbortController();
+      let timer;
+      let interrupt;
+      const interrupted = new Promise((_, reject) => {
+        interrupt = reason => {
+          reject(new Error(reason));
+          controller.abort();
+        };
+        timer = window.setTimeout(() => interrupt('REQUEST_TIMEOUT'), 25000);
+      });
+      const cancel = () => interrupt('REQUEST_INTERRUPTED');
+      cancelPendingRequest = cancel;
+      try {
+        // Bound the whole SDK operation, including authentication and response parsing.
+        // Aborting a request cannot roll back a record already accepted by the server.
+        return await Promise.race([
+          Promise.resolve().then(() => core.client().rpc('submit_application', {p_payload: payload}).abortSignal(controller.signal)),
+          interrupted
+        ]);
+      } finally {
+        window.clearTimeout(timer);
+        if (cancelPendingRequest === cancel) cancelPendingRequest = null;
+      }
+    }
+
     async function submitApplication(event) {
       event.preventDefault();
       if (state.sending || state.submitted) return;
@@ -193,7 +220,7 @@
       setSending(true);
       pendingTimer = window.setTimeout(() => {$('apply-pending').hidden = false;}, 12000);
       try {
-        const {data, error} = await core.client().rpc('submit_application', {p_payload: payload});
+        const {data, error} = await sendApplication(payload);
         if (error) throw error;
         if (!data || typeof data.reference !== 'string' || !data.reference.trim())
           throw new Error('REFERENCE_MISSING');
@@ -216,6 +243,8 @@
           closeApplications();
         } else if (/REFERENCE_MISSING/.test(message)) {
           showError('Sunucudan başvuru kodu alınamadı. Kaydın durumunu danışman öğretmeninle kontrol et.');
+        } else if (/REQUEST_TIMEOUT|REQUEST_INTERRUPTED|AbortError/i.test(message)) {
+          showError('Sunucudan kayıt sonucu alınamadı. Yanıtların bu sayfada duruyor. Tekrar göndermeden önce başvurunun ulaşıp ulaşmadığını danışman öğretmeninle kontrol et.');
         } else if (/Failed to fetch|NetworkError|fetch failed|Load failed|timeout/i.test(message) || !navigator.onLine) {
           showError('Bağlantı kesildi. Yanıtların bu sayfada duruyor. İnternet bağlantını kontrol edip tekrar deneyebilirsin. Başvuru kodu almadıysan kayıt durumunu öğretmenine de sorabilirsin.');
         } else {
@@ -258,6 +287,13 @@
       });
       form.addEventListener('change', event => event.target.removeAttribute('aria-invalid'));
       document.addEventListener('visibilitychange', () => {if (!document.hidden) updateCountdown();});
+      window.addEventListener('pagehide', () => cancelPendingRequest?.());
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+          cancelPendingRequest?.();
+          updateCountdown();
+        }
+      });
       setStep(0, false);
       form.hidden = false;
       updateCountdown();
