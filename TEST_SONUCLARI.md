@@ -1,4 +1,4 @@
-# TEDKOD 8.1 — Doğrulama notları
+# TEDKOD 8.2 — Doğrulama notları
 
 Tarih: 7 Aralık 2026.
 
@@ -6,17 +6,17 @@ Tarih: 7 Aralık 2026.
 
 İncelenen kaynak: `Ted-Test61/TEDCODE61`, commit `818cc1f2ddb56bc2aba5f1daa21b49f3dab68f1b`.
 
-- `config.js`, `assets/shared.js`, `assets/admin.js` ve `assets/admin-games.js` mevcut GitHub kaynağıyla bayt düzeyinde aynı.
+- `config.js` mevcut GitHub kaynağıyla bayt düzeyinde aynı. Ortak istemci ve iki öğretmen modülü, veri/RPC sözleşmeleri korunarak oturum/çıkış güvenliği için güncellendi.
 - Yeni Supabase projesi, tablo, RPC veya SQL geçişi eklenmedi. Başvuru tarihi 11 Aralık 2026, 23.59.59 +03.00 olarak korundu.
 - Oyunlar hâlâ `pattern`, `maze`, `matrix` kimliklerini ve mevcut sunucu doğrulamalarını kullanır. Seviye ve süre yalnızca o denemenin arayüz bilgisidir; yeni veritabanı alanları değildir.
 
 ## Statik denetim
 
-**94 kontrol başarılı, 0 başarısız.** Kontrollerin kapsamı:
+**92 kontrol başarılı, 0 başarısız (8.2 son kaynak).** Önceki sürümün üç byte-eşitlik kontrolü, artık bilinçli olarak değiştirilen auth modülleri için kaldırıldı; bunların yerine aşağıdaki çalışma zamanı regresyon testleri eklendi. Yerel SDK da sözdizimi taramasına alındı. Kontrollerin kapsamı:
 
-- 9 JavaScript dosyasının sözdizimi.
+- 10 JavaScript dosyasının sözdizimi.
 - 20 bağımsız HTML dosyası ve 5 geliştirme şablonu.
-- 232 yerel adres, kaynak ve sayfa içi hedef; eksik hedef yok.
+- 236 yerel adres, kaynak ve sayfa içi hedef; eksik hedef yok.
 - 7 JSON-LD bloğu ve 5 uzantısız site haritası adresi.
 - Başvuru alanlarının ve altı sorunun mevcut kayıt sözleşmesiyle uyumu.
 - İki örüntü bankasının doğru cevap dizisi `[2,0,1,3]`.
@@ -75,3 +75,13 @@ Gerçek öğrenci bilgisi veya test başvurusu canlı veritabanına yazılmadı.
 Mobil denetim masaüstü Chromium içinde dar görünüm alanıyla yapıldı; gerçek telefon veya Safari testi değildir. Google’da indekslenme ve arama sıralaması test edilmedi veya garanti edilmedi.
 
 Canlı GitHub deposuna veya alan adına yayın yapılmadı. Paket mevcut GitHub Pages sitesine yüklenmeye hazırdır. Test kopyası, test verileri ve SQL arşivleri yayın ZIP’ine dahil edilmez.
+
+## 8.2 güvenlik bakım doğrulaması
+
+- 173 HTML/CSP/SRI kontrolü başarılı: 20 sayfada erken CSP, kısıtlı script/kaynak izinleri, sabit yerel SDK bütünlüğü, yönlendirme/JSON-LD inline hashleri ve referrer politikası.
+- 11 hedefli çevrimdışı oturum testi başarılı: kalıcı token taşınması, ayrı public istemci, sekme depolaması, çevrimdışı çıkış, depolama engeli, geciken yenileme ve veri cevapları, öğrenci detayının temizlenmesi, kullanıcı değişimi yarışı. Sahte kayıt ve sahte istemci kullanıldı; canlı kullanıcı oluşturulmadı.
+- Tarayıcı önizlemesinde gerçek yerel SDK ile genel başarı panosu salt okunur yüklendi; robot PNG ve bir Robot Rotası komut/adım işlemi çalıştı. Başvuru formu, yarışma JSON'u ve iki öğretmen giriş ekranı açıldı. Uygulamadan CSP/JavaScript hatası görülmedi.
+- Canlı Supabase'de anonim özel tablo okumaları ve öğretmen cevap anahtarı çağrısı izin hatasıyla engellendi. Public pano 200 döndü. Yeni kullanıcı kaydı açık görüldü. Tablo sorguları `limit=0` kullandı; öğrenci kaydı alınmadı.
+- GitHub'ın erişilebilir geçmişinde 21 commit, 114 benzersiz blob ve 3 ZIP tarandı; bilinen yüksek güvenli gizli anahtar kalıpları bulunmadı. Erişilemeyen eski commit, fork ve dış kopyalar kapsam dışıdır.
+
+Bu kontroller tam sızma testi, gerçek öğretmen oturumu testi veya bütün RLS politikalarının canlı kanıtı değildir. Sunucu tarafı CAPTCHA/hız sınırı, yeni kullanıcı kaydını kapatma ve öğretmen olmayan girişli kullanıcı yetkileri için `SECURITY.md` içindeki kalan işlemler geçerlidir.
