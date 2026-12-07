@@ -1,6 +1,6 @@
-# TEDKOD 8.1 — Yayına alma rehberi
+# TEDKOD 8.2 — Yayına alma rehberi
 
-Yeni paket; robotlu giriş, kaydırma sahneleri, gelişmiş zekâ oyunları ve **Yarışmalar** sayfasını içerir. Mevcut Supabase bağlantısı korunmuştur. **Bu güncelleme için SQL çalıştırman gerekmiyor.**
+Yeni paket; robotlu giriş, kaydırma sahneleri, gelişmiş zekâ oyunları ve **Yarışmalar** sayfasını içerir. Mevcut Supabase bağlantısı korunmuştur. **Ön yüz güncellemesi için SQL çalıştırman gerekmiyor.** Güvenlik incelemesindeki Supabase ayarları ayrıca tamamlanmalıdır; `SECURITY.md` açıklamalarına bak.
 
 ## 1. Mevcut siteyi yedekle
 
@@ -26,9 +26,9 @@ Mac'te yeni ZIP'e çift tıkla. İçinde `index.html`, `config.js`, `assets`, `a
    - `assets/cinematic.js` ve `assets/cinematic.css`
    - `hakkimizda/index.html`, `basvuru/index.html`, `gizlilik/index.html`
 
-5. Açıklamaya **TEDKOD 8.1 site güncellemesi** yazıp **Commit changes** seç.
+5. Açıklamaya **TEDKOD 8.2 site güncellemesi** yazıp **Commit changes** seç.
 
-Aynı isimli dosyalar güncellenir. Mevcut GitHub Pages ayarını, `.github/workflows/static.yml` iş akışını, `CNAME` dosyasını ve alan adı ayarlarını koru. Paket iş akışının aynı kopyasını da içerir; Mac'te `.github` klasörü görünmese bile depodaki mevcut iş akışı çalışmaya devam eder.
+Aynı isimli dosyalar güncellenir. `CNAME` ve alan adı ayarları korunur. **Bu pakette `.github/workflows/static.yml` güvenlik kontrolüyle güncellendiği için `scripts/` klasörüyle birlikte yüklenmelidir.** Mac'te gizli dosyaları göstermek için Finder'da Command + Shift + nokta kullanabilirsin. Yeni workflow başarısızsa Actions hata mesajını düzeltmeden yayınlamaz; özellikle eksik klasörleri kontrol et.
 
 ## 4. Yayını kontrol et
 
@@ -69,3 +69,9 @@ Harita artık ana sayfa, hakkımızda, yarışmalar, başvuru ve gizlilik olmak 
 - **Başvuru kapalı görünüyor:** Seçme tarihi **11 Aralık 2026 Cuma, Türkiye saatiyle 23.59.59** olarak korunmuştur. Tarih ve sunucu yanıtı birlikte değerlendirilir; yalnızca ekrandaki tarihi değiştirmek sunucu sınırını değiştirmez.
 
 Mevcut Supabase projesini veya tablolarını yeniden kurma. Yeni dosyalar GitHub'a yüklenip Pages yayını tamamlandığında canlı site yeni sürüme geçer. Testlerin kapsamını `TEST_SONUCLARI.md` dosyasında görebilirsin.
+
+## Güvenlik sürümünün farkı
+
+Öğretmenler ilk açılışta yeniden giriş yapar. Güncel SDK `assets/vendor/` altında olmalıdır. Giriş/çıkış ekranları, oturum kaybında öğrenci bilgilerini temizler. Bu sürüm yalnızca tarayıcıdaki bilgileri ve site yayınını güçlendirir; Supabase'de mevcut öğretmen hesaplarını, tabloları veya kayıtları değiştirmez. Yeni kullanıcı kaydı, sunucu hız sınırı ve öğretmen olmayan kullanıcı izinleri ayrı yönetim kontrolleridir.
+
+Yayın iş akışı yalnızca izin verilen sayfa ve kaynakları yükler; ZIP, SQL ve raporlar Pages çıktısına girmez. Bunları public GitHub deposuna eklemek yine görünür yapacağından öğrenci kayıtları ve özel bilgiler depoya konmamalıdır.

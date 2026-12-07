@@ -1,0 +1,281 @@
+{
+  "verifiedAt": "2026-12-07",
+  "timezone": "Europe/Istanbul",
+  "notice": "7 Aralık 2026 tarihinde resmî kaynaklardan kontrol edildi. Başvuru ve etkinlik tarihleri ayrı gösterilir. Takvim değişebilir; katılmadan önce düzenleyicinin güncel duyurusunu inceleyin. Bu sayfa otomatik bir canlı veri akışı değildir.",
+  "competitions": [
+    {
+      "id": "tubitak-2204-b-2027",
+      "title": "TÜBİTAK 2204-B Ortaokul Öğrencileri Araştırma Projeleri Yarışması",
+      "shortTitle": "TÜBİTAK 2204-B",
+      "organizer": "TÜBİTAK",
+      "season": "2027",
+      "category": "Araştırma ve teknoloji",
+      "topics": [
+        "Araştırma",
+        "Yazılım",
+        "Proje"
+      ],
+      "scope": "Ulusal",
+      "description": "Bir problem seç, araştırmanı yürüt ve geliştirdiğin çözümü proje olarak sun. Başvuru, danışman öğretmen aracılığıyla yapılır.",
+      "eligibility": "Türkiye ve KKTC'deki ortaokul öğrencileri. Projeler en fazla üç öğrenciyle hazırlanabilir; öğrenci başına bir proje kabul edilir.",
+      "grades": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "levelLabel": "Ortaokul",
+      "applicationOpen": "2026-10-21",
+      "deadline": "2027-02-10T17:30:00+03:00",
+      "eventStart": null,
+      "eventEnd": null,
+      "status": "open",
+      "statusLabel": "Başvuru açık",
+      "dateLabel": "Son başvuru: 10 Şubat 2027, 17.30",
+      "verificationNote": "2027 çağrısının başvuru aralığı doğrulandı. Bu tarih yarışma final tarihi değil, proje başvuru son tarihidir.",
+      "sourceURL": "https://tubitak.gov.tr/tr/yarismalar/2204-b-ortaokul-ogrencileri-arastirma-projeleri-yarismasi",
+      "verifiedAt": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://tubitak.gov.tr/tr/yarismalar/2204-b-ortaokul-ogrencileri-arastirma-projeleri-yarismasi",
+          "supports": "2027 başvuru tarihleri, kapanış saati, ortaokul uygunluğu ve takım büyüklüğü"
+        },
+        {
+          "url": "https://ebideb.tubitak.gov.tr/basvuruacikprogramlar.htm",
+          "supports": "2027/1 başvuru takviminin ikinci resmî kaynaktan kontrolü"
+        }
+      ]
+    },
+    {
+      "id": "fll-future-edition-bioglow-2027",
+      "title": "FIRST LEGO League Future Edition — BIOGLOW",
+      "shortTitle": "FIRST LEGO League",
+      "organizer": "Bilim Kahramanları Derneği",
+      "season": "2026–2027",
+      "category": "Robotik ve kodlama",
+      "topics": [
+        "Robotik",
+        "Kodlama",
+        "Biyolojik çeşitlilik"
+      ],
+      "scope": "Uluslararası program · Türkiye turnuvaları",
+      "description": "Biyolojik çeşitliliği koruyacak bir fikir geliştir; robot tasarımı, kodlama ve takım çalışmasını aynı projede birleştir.",
+      "eligibility": "Ortaokul veya lise öğrencileri; 9–16 yaş, 1 Ocak 2011–31 Aralık 2017 doğumlular. Takımlar 4–8 öğrenciden oluşur. Trabzon takımları şartnamede Ankara yerel turnuva grubunda yer alır.",
+      "grades": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelLabel": "Ortaokul / lise · Yaş şartı var",
+      "applicationOpen": null,
+      "deadline": null,
+      "eventStart": "2027-02-06",
+      "eventEnd": "2027-03-28",
+      "status": "event",
+      "statusLabel": "Turnuva takvimi yayımlandı",
+      "dateLabel": "Yerel: 6–28 Şubat 2027 · Ulusal: 27–28 Mart 2027",
+      "verificationNote": "Bunlar etkinlik tarihleridir. Son başvuru tarihi doğrulanmadı; kayıt ve kontenjan durumu resmî takım kayıt sayfasından kontrol edilmelidir. Bağımsız güncel turnuva takvimi, genel şartnamedeki önceki tarih aralığından daha ayrıntılıdır.",
+      "sourceURL": "https://bilimkahramanlari.org/fll-future-edition-ortaokul-lise/",
+      "registrationURL": "https://bilimkahramanlari.org/fll-future-edition-ortaokul-lise/takim-kaydi",
+      "calendarURL": "https://bilimkahramanlari.org/fll-future-edition-ortaokul-lise/dokuman/2026/Turnuva_Takvimi_2026-2027.pdf",
+      "events": [
+        {
+          "title": "1. Ankara Yerel Turnuvası",
+          "date": "2027-02-06",
+          "city": "Ankara",
+          "venue": "TED Üniversitesi"
+        },
+        {
+          "title": "2. Ankara Yerel Turnuvası",
+          "date": "2027-02-07",
+          "city": "Ankara",
+          "venue": "TED Üniversitesi"
+        },
+        {
+          "title": "1. İzmir Yerel Turnuvası",
+          "date": "2027-02-13",
+          "city": "İzmir",
+          "venue": "fuarizmir"
+        },
+        {
+          "title": "2. İzmir Yerel Turnuvası",
+          "date": "2027-02-14",
+          "city": "İzmir",
+          "venue": "fuarizmir"
+        },
+        {
+          "title": "1. İstanbul Yerel Turnuvası",
+          "date": "2027-02-27",
+          "city": "İstanbul",
+          "venue": "Küçükçekmece Belediyesi Kültür Merkezi"
+        },
+        {
+          "title": "2. İstanbul Yerel Turnuvası",
+          "date": "2027-02-28",
+          "city": "İstanbul",
+          "venue": "Küçükçekmece Belediyesi Kültür Merkezi"
+        },
+        {
+          "title": "Ulusal Turnuva",
+          "date": "2027-03-27",
+          "endDate": "2027-03-28",
+          "city": "İzmir",
+          "venue": "fuarizmir"
+        }
+      ],
+      "verifiedAt": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://bilimkahramanlari.org/fll-future-edition-ortaokul-lise/",
+          "supports": "2026–2027 BIOGLOW sezonu ve tema"
+        },
+        {
+          "url": "https://bilimkahramanlari.org/fll-future-edition-ortaokul-lise/dokuman/2026/Turnuva_Takvimi_2026-2027.pdf",
+          "supports": "Yerel turnuva ve ulusal turnuva tarihleri; tablo görsel olarak da kontrol edildi"
+        },
+        {
+          "url": "https://bilimkahramanlari.org/fll-future-edition-ortaokul-lise/dokuman/BKB_Katilim_Sartnamesi_2026_2027.pdf",
+          "supports": "Ortaokul/lise, doğum tarihi sınırları, 4–8 öğrenci ve Trabzon'un Ankara grubunda olması"
+        }
+      ]
+    },
+    {
+      "id": "teknofest-insanlik-yararina-ortaokul",
+      "title": "TEKNOFEST İnsanlık Yararına Teknolojiler Yarışması — Ortaokul",
+      "shortTitle": "TEKNOFEST",
+      "organizer": "TEKNOFEST",
+      "season": "Yeni dönem takibi",
+      "category": "Teknoloji ve inovasyon",
+      "topics": [
+        "Uzay",
+        "Çevre",
+        "Sağlık",
+        "Eğitim teknolojileri"
+      ],
+      "scope": "Türkiye ve yurt dışından katılım",
+      "description": "Günlük hayattaki bir soruna teknolojiyle çözüm üret. Uzay, çevre, sağlık ve eğitim alanlarında proje fikirlerini geliştirebilirsin.",
+      "eligibility": "İncelenen 2026 koşulları Türkiye ve yurt dışındaki ortaokul öğrencilerine açık; danışman dışında en fazla altı öğrenci. Yeni dönem için güncel şartname kontrol edilmelidir.",
+      "grades": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "levelLabel": "Ortaokul · Yeni dönem koşulları kontrol edilmeli",
+      "applicationOpen": null,
+      "deadline": null,
+      "eventStart": null,
+      "eventEnd": null,
+      "status": "watch",
+      "statusLabel": "Yeni dönem takvimi doğrulanmadı",
+      "dateLabel": "Yeni dönem duyurusunu takip et",
+      "verificationNote": "Kontrol edilen resmî sayfada 2026 takvimi yer alıyor. Geçmiş 2026 tarihleri yaklaşan etkinlik olarak gösterilmemiştir.",
+      "sourceURL": "https://www.teknofest.org/tr/yarismalar/insanlik-yararina-teknolojiler-yarismasi-ortaokul-seviyesi/",
+      "verifiedAt": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://www.teknofest.org/tr/yarismalar/insanlik-yararina-teknolojiler-yarismasi-ortaokul-seviyesi/",
+          "supports": "Mevcut 2026 kapsamı, ortaokul uygunluğu, kategori başlıkları ve geçmiş takvim"
+        }
+      ]
+    },
+    {
+      "id": "meb-robot-2027",
+      "title": "Uluslararası MEB Robot Yarışması",
+      "shortTitle": "MEB Robot Yarışması",
+      "organizer": "Millî Eğitim Bakanlığı",
+      "season": "2027 hazırlıkları",
+      "category": "Robotik",
+      "topics": [
+        "Robotik",
+        "Tasarım",
+        "Kodlama"
+      ],
+      "scope": "Uluslararası",
+      "description": "Bir robot tasarla, programla ve görevleri tamamlaması için geliştir. 2027 hazırlık duyuruları resmî yarışma sitesinde yayımlanıyor.",
+      "eligibility": "İncelenen son yarışmada ortaokul, lise ve üniversite seviyeleri var. Ortaokula uygun kategori ve takım şartları 2027 kılavuzuyla yeniden kontrol edilmeli.",
+      "grades": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "levelLabel": "Ortaokul kategorileri · Yeni kılavuz takip edilmeli",
+      "applicationOpen": null,
+      "deadline": null,
+      "eventStart": null,
+      "eventEnd": null,
+      "status": "watch",
+      "statusLabel": "2027 hazırlıkları duyuruldu",
+      "dateLabel": "Başvuru ve etkinlik takvimi doğrulanmadı",
+      "verificationNote": "1 Aralık 2026 duyurusu 2027 hazırlıkları için bir kategori anketidir. Anketteki 10 Aralık tarihi yarışma başvuru son tarihi değildir.",
+      "sourceURL": "https://robot.meb.gov.tr/duyurular/",
+      "verifiedAt": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://robot.meb.gov.tr/duyurular/",
+          "supports": "1 Aralık 2026 tarihli 2027 hazırlık duyurusu"
+        },
+        {
+          "url": "https://robot.meb.gov.tr/katilim-ve-basvuru/kimler-katilabilir",
+          "supports": "Son yarışmanın eğitim seviyeleri; 2027 kesin uygunluğu yerine önceki kapsam olarak kullanılmalı"
+        }
+      ]
+    },
+    {
+      "id": "wro-turkiye",
+      "title": "Dünya Robot Olimpiyatı — WRO Türkiye",
+      "shortTitle": "WRO Türkiye",
+      "organizer": "Bilim Kahramanları Derneği",
+      "season": "Yeni dönem takibi",
+      "category": "Robotik ve problem çözme",
+      "topics": [
+        "Robotik",
+        "Otonom sistemler",
+        "Proje"
+      ],
+      "scope": "Uluslararası program · Türkiye seçmeleri",
+      "description": "Robotunu görevler için kodla veya bir probleme robotik çözüm geliştir. Program farklı yaş gruplarına yönelik klasmanlardan oluşur.",
+      "eligibility": "Ortaokul öğrencileri için yaşa göre uygun RoboMission ve Geleceğin Mucitleri grupları bulunur. 2027 Türkiye takvimi ve yeni sezon yaş kuralları ayrıca kontrol edilmelidir.",
+      "grades": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "levelLabel": "Yaşa göre ortaokul grupları",
+      "applicationOpen": null,
+      "deadline": null,
+      "eventStart": null,
+      "eventEnd": null,
+      "status": "watch",
+      "statusLabel": "Yeni dönem takvimi doğrulanmadı",
+      "dateLabel": "Türkiye yeni sezon duyurusunu takip et",
+      "verificationNote": "Uluslararası programın 2027 hazırlıkları bulunuyor; Türkiye başvuru ve etkinlik tarihleri doğrulanmadı. Resmî Türkiye ana sitesi bakımda olduğundan düzenleyici derneğin program sayfasına bağlantı verildi.",
+      "sourceURL": "https://www.bilimkahramanlari.org/dunya-robot-olimpiyati/",
+      "verifiedAt": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://www.bilimkahramanlari.org/dunya-robot-olimpiyati/",
+          "supports": "Resmî Türkiye organizatörü, okul düzeyleri ve program klasmanları"
+        },
+        {
+          "url": "https://wroturkiye.org/program-hakkinda/",
+          "supports": "Genel RoboMission ve Geleceğin Mucitleri yaş grupları; yeni 2027 şartnamesi olarak kullanılmamalı"
+        },
+        {
+          "url": "https://wro-association.org/about-wro/future-engineers-smart-warehouse-participants/",
+          "supports": "Uluslararası programda 2027 hazırlıkları olduğunun dar kapsamlı teyidi; Türkiye tarihlerini belirlemez"
+        }
+      ]
+    }
+  ]
+}

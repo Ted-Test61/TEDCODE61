@@ -13,12 +13,93 @@
   const strengths = ['Araştırma ve gözlem','Tasarım ve yaratıcılık','Kodlama ve teknoloji','Sunum ve iletişim','Takım organizasyonu','Henüz keşfediyorum'];
   const statuses = ['Yeni başvuru','Görüşmeye davet','Değerlendiriliyor','Takıma seçildi','Yedek','Bu dönem seçilmedi'];
   const configured = Boolean(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test((c.supabaseUrl||'').trim()) && c.supabaseAnonKey && !c.supabaseAnonKey.includes('BURAYA_'));
-  let db = null;
+  const teacherPage = Boolean(document.body?.classList.contains('admin-body'));
+  const project = configured ? new URL(c.supabaseUrl).hostname.split('.')[0] : 'unconfigured';
+  const teacherStorageKey = `tedkod:${project}:teacher-session:v1`;
+  const publicStorageKey = `tedkod:${project}:public:v1`;
+  let db = null, sessionStore = null;
+
+  // Teacher credentials belong to this tab, never persistent localStorage.
+  // Existing teachers sign in again once after this storage migration.
+  if (teacherPage && configured) {
+    try { window.localStorage.removeItem(`sb-${project}-auth-token`); } catch (_) { /* Storage may be blocked. */ }
+  }
+
+  function createSessionStore() {
+    const memory = new Map();
+    const keys = new Set([teacherStorageKey, `${teacherStorageKey}-code-verifier`, `${teacherStorageKey}-user`]);
+    let retired = false;
+    const store = {
+      getItem(key) {
+        keys.add(key);
+        if (retired) return memory.get(key) ?? null;
+        try {
+          const value = window.sessionStorage.getItem(key);
+          if (value !== null) { memory.set(key, value); return value; }
+        } catch (_) { /* Use memory only when tab storage is unavailable. */ }
+        return memory.get(key) ?? null;
+      },
+      setItem(key, value) {
+        if (retired) return; // A late refresh must not recreate a logged-out session.
+        keys.add(key); memory.set(key, value);
+        try { window.sessionStorage.setItem(key, value); } catch (_) { /* In-memory session still works. */ }
+      },
+      removeItem(key) {
+        keys.add(key); memory.delete(key);
+        try { window.sessionStorage.removeItem(key); } catch (_) { /* Never copy credentials to localStorage. */ }
+      },
+      retire() {
+        // Keep a temporary in-memory snapshot only for the remote sign-out call.
+        // Persistent tab storage is cleared immediately, before waiting for the network.
+        keys.forEach(key => store.getItem(key));
+        retired = true;
+        let cleared = true;
+        keys.forEach(key => {
+          try { window.sessionStorage.removeItem(key); } catch (_) { cleared = false; }
+        });
+        return cleared;
+      },
+      purge() { retired = true; memory.clear(); }
+    };
+    return store;
+  }
+
   function client(){
     if(!configured) throw new Error('Supabase bağlantısı henüz yapılandırılmamış. Yönetici README dosyasındaki kurulum adımlarını tamamlamalı.');
     if(!window.supabase || typeof window.supabase.createClient !== 'function') throw new Error('Supabase kitaplığı yüklenemedi. İnternet bağlantınızı kontrol edin.');
-    if(!db) db = window.supabase.createClient(c.supabaseUrl.replace(/\/$/,''),c.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    if(!db) {
+      sessionStore = teacherPage ? createSessionStore() : null;
+      const auth = {
+        persistSession: teacherPage,
+        autoRefreshToken: teacherPage,
+        detectSessionInUrl: false,
+        storageKey: teacherPage ? teacherStorageKey : publicStorageKey
+      };
+      if (sessionStore) auth.storage = sessionStore;
+      db = window.supabase.createClient(c.supabaseUrl.replace(/\/$/,''),c.supabaseAnonKey,{auth});
+    }
     return db;
+  }
+
+  async function signOut() {
+    const previous = db, previousStore = sessionStore;
+    db = null; sessionStore = null;
+    const localCleared = previousStore ? previousStore.retire() : true;
+    let timer;
+    try {
+      if (!previous) return {error: null, localCleared};
+      Promise.resolve(previous.auth.stopAutoRefresh()).catch(() => {});
+      const result = await Promise.race([
+        previous.auth.signOut({scope: 'local'}),
+        new Promise(resolve => { timer = window.setTimeout(() => resolve({error: new Error('REMOTE_SIGNOUT_UNCONFIRMED')}), 8000); })
+      ]);
+      return {error: result?.error || null, localCleared};
+    } catch (error) {
+      return {error, localCleared};
+    } finally {
+      window.clearTimeout(timer);
+      previousStore?.purge();
+    }
   }
   function message(err){
     if(!err) return 'Beklenmeyen bir hata oldu.';
@@ -32,5 +113,5 @@
     if(/Could not find the function|PGRST202/i.test(s)) return 'Sunucu fonksiyonu bulunamadı. Veritabanı kurulumunu öğretmeninizle kontrol edin.';
     return 'İşlem tamamlanamadı. Lütfen tekrar dene veya danışman öğretmene haber ver.';
   }
-  window.TEDKOD = Object.freeze({configured,client,questions,themes,strengths,statuses,message,config:c});
+  window.TEDKOD = Object.freeze({configured,client,signOut,questions,themes,strengths,statuses,message,config:c});
 })();

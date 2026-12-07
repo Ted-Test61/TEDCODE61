@@ -1,0 +1,35 @@
+# Generated public artifact and local runtime caches
+_site/
+._site-build-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.venv/
+venv/
+
+# Local credentials. Browser-public configuration in config.js stays tracked.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private exports, archives and local verification output are not site sources.
+*.zip
+*.tar
+*.tar.gz
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.csv
+*.log
+*.bak
+*.backup
+verification/
+private/
+backups/
+.DS_Store
