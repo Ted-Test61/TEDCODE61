@@ -74,7 +74,7 @@ Gerçek öğrenci bilgisi veya test başvurusu canlı veritabanına yazılmadı.
 
 Mobil denetim masaüstü Chromium içinde dar görünüm alanıyla yapıldı; gerçek telefon veya Safari testi değildir. Google’da indekslenme ve arama sıralaması test edilmedi veya garanti edilmedi.
 
-Canlı GitHub deposuna veya alan adına yayın yapılmadı. Paket mevcut GitHub Pages sitesine yüklenmeye hazırdır. Test kopyası, test verileri ve SQL arşivleri yayın ZIP’ine dahil edilmez.
+Bu rapordaki temel kontroller canlı yayından önce hazırlanmış paket üzerinde yapıldı. Gerçek yayın durumu GitHub Actions içindeki son başarılı deploy işiyle değerlendirilmelidir. Test kopyası, test verileri ve SQL arşivleri yayın ZIP’ine dahil edilmez.
 
 ## 8.2 güvenlik bakım doğrulaması
 
