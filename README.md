@@ -1,1 +1,104 @@
+# TEDKOD 8.1 — TED Trabzon Kod Takımı
 
+7 Aralık 2026 tarihinde hazırlanan öğrenci sitesi. Yayın adresi: [konferanstakip.com](https://konferanstakip.com/).
+
+Bu paket `Ted-Test61/TEDCODE61` deposundaki siteyi yeniler. HTML, CSS ve JavaScript doğrudan GitHub Pages ile yayımlanır; derleme, npm kurulumu veya yeni bir sunucu gerektirmez. Klasör yapısı korunarak deponun mevcut yayın köküne yüklenmelidir.
+
+## Mevcut Supabase ile uyum
+
+- `config.js` canlı depodan alınan dosyayla bayt düzeyinde aynıdır. Mevcut Supabase projesi ve yayımlanabilir bağlantı anahtarı kullanılır.
+- `assets/shared.js`, `assets/admin.js` ve `assets/admin-games.js` önceki canlı kaynakla aynıdır. Tablolar, öğretmen hesapları ve RPC fonksiyonları korunur.
+- **Bu ön yüz güncellemesi için Supabase SQL çalıştırılmaz.** Pakette bir veritabanı göçü bulunmaz.
+- TEDKOD öğrenci seçmelerinin son başvuru değeri **11 Aralık 2026 Cuma, Türkiye saatiyle 23.59.59** olarak korunmuştur. Ekran `config.js` değerini okur; mevcut sunucu fonksiyonu ayrıca tarih denetimi yapar.
+- Öğretmen sayfalarının eski ortak görünüm bağımlılığı `assets/admin-base.css` adıyla korunur.
+
+## 8.1 sürümündeki arayüz
+
+Ana sayfada üç boyutlu robot görseli, kaydırmayla değişen anlatım sahneleri, öğrenciye yönelik kısa yönlendirmeler, proje rehberi ve fikir örnekleri bulunur. Robot görseli `assets/tedkod-robot-3d.png` dosyasıdır; sayfa WebGL veya haricî bir 3B motor gerektirmez.
+
+`assets/cinematic.css` ve `assets/cinematic.js` geniş ekranlardaki sahne geçişlerini yönetir. Cihazın hareketi azalt tercihi dikkate alınır. Sayfadaki **Hareketi azalt** kontrolü de kullanılabilir; tercih `tedkod_reduce_motion` anahtarıyla bu tarayıcıda saklanır. Mobil görünüm içerikleri okunabilir sırayla gösterir. Başvuru formundaki odak ve kaydırma işlemleri anındadır.
+
+### Zekâ oyunları
+
+| Oyun | Özellikler |
+| --- | --- |
+| Örüntü Avcısı | Keşif ve Meydan okuma seviyeleri; iki ayrı dört soruluk banka; sembol, sayı ve dönüş örüntüleri. |
+| Robot Rotası | Yön komutları ve tekrar sayısı, komut silme, program çalıştırma, adım adım yürütme, duraklatma ve başa sarma. Keşif seviyesinde doğrudan yön kontrolü de bulunur. |
+| Mantık Matrisi | Keşif seviyesinde beş, Meydan okuma seviyesinde üç sabit ipucu; sembol paleti, silgi, aday semboller için not modu ve satır/sütun geri bildirimi. |
+
+Oynamadan önce ad istenir. Çözülen oyun ad-soyad, sınıf, şube ve bilgilendirme onayıyla kaydedilebilir. Açık başarı panosu yalnızca öğretmen onaylı kaşif kodunu, oyunu ve tarihi gösterir.
+
+İki seviye de mevcut sunucu doğrulamasının kabul ettiği kanıtları kullanır. Seviyeler, deneme süresi ve komut arayüzü için yeni Supabase alanı açılmaz. Mevcut sunucu kuralı aynı öğrenci/sınıf/şube/oyun için tek başarı kaydını korur; seviyeler ayrı birer sunucu oyunu değildir.
+
+### Başvuru
+
+Üç adımlı formda mevcut altı çoktan seçmeli sorunun sırası ve seçenek değerleriyle iki açık uçlu yanıt korunur. Gönderim tüm adımları yeniden doğrular. Başarı ekranı ancak sunucudan boş olmayan başvuru kodu gelirse açılır. Ağ hatasında yanıtlar sayfada kalır; başvuru ve oyun formu verileri kalıcı tarayıcı depolamasına yazılmaz. Öğretmen oturumları mevcut Supabase istemci ayarlarıyla yönetilir.
+
+## Sayfalar ve adresler
+
+| Bölüm | Adres |
+| --- | --- |
+| Ana sayfa | `/` |
+| Hakkımızda | `/hakkimizda/` |
+| Yarışma rehberi | `/yarismalar/` |
+| Öğrenci başvurusu | `/basvuru/` |
+| Gizlilik ve veri bilgilendirmesi | `/gizlilik/` |
+| Zekâ oyunları | `/#zeka-arenasi` |
+| Anonim başarı panosu | `/#basari-panosu` |
+| Proje rehberi | `/#proje-yolu` |
+| Öğretmen başvuruları | `/admin/` |
+| Öğretmen oyun kazananları | `/admin/oyunlar.html` |
+
+Öğretmen bağlantıları öğrenci menüsünde yer almaz. Yetkilendirme mevcut Supabase sisteminde devam eder; bağlantının menüden kaldırılması tek başına erişim kontrolü değildir.
+
+Eski `.html` adresleri tarayıcı yönlendirmesiyle yeni adresleri açar. Bunlar HTTP 301 sunucu kuralları değildir. Menü bağlantıları, canonical adresler ve site haritası temiz URL'leri kullanır.
+
+## Yarışma rehberi
+
+`/yarismalar/` sayfasındaki ilk veri seti **7 Aralık 2026** tarihinde resmî kaynaklardan kontrol edilen beş programı içerir: TÜBİTAK 2204-B, FIRST LEGO League Future Edition, TEKNOFEST, Uluslararası MEB Robot Yarışması ve WRO Türkiye.
+
+Arama, alan/durum filtreleri ve **Takip ettiklerim** sekmesi vardır. Takip tercihi yalnızca yarışma ID'lerini `tedkod:followed-competitions:v1` anahtarında saklar; öğrenci adı veya sınıfı içermez. Bu tercih aynı tarayıcıya aittir, cihazlar arasında eşitlenmez ve yarışmaya başvuru oluşturmaz. Depolama engellenirse liste açık sayfanın belleğinde çalışmaya devam eder.
+
+Kesin son başvuru tarihi ile etkinlik tarihi ayrı alanlardır. Geçmiş son başvurular otomatik olarak kapalı gösterilir. **Takvime ekle** yalnızca doğrulanmış, saat ve zaman dilimi bulunan gelecek son başvurular için `.ics` dosyası indirir. FLL'nin turnuva tarihleri başvuru son tarihi olarak kullanılmaz; bilinmeyen tarihler için takvim dosyası üretilmez. `.ics` dosyasını indirmek resmî başvuru yapmaz.
+
+### Yarışma bilgilerini güncelleme
+
+Bu bölüm **otomatik tarama veya canlı veri akışı değildir**. Yeni duyuruları kontrol ederek veriyi elle güncelleyin:
+
+1. `assets/data/competitions.json` dosyasında ilgili kaydı düzenleyin. `id` değerini aynı program için sabit tutun; takip listesi bu değeri kullanır.
+2. Başlık, açıklama, katılım/yaş koşulları ve HTTPS resmî kaynak adresini birlikte kontrol edin.
+3. Doğrulanmış son başvuruyu saat dilimiyle yazın: `2027-02-10T17:30:00+03:00`. Kesin saat veya tarih bilinmiyorsa `deadline: null` bırakın; varsayılan bir kapanış saati uydurmayın.
+4. Etkinlik dönemini `eventStart` / `eventEnd` alanlarında tutun. `applicationOpen`, `status`, `dateLabel` ve `verificationNote` bilgilerini aynı duyuruya göre düzenleyin.
+5. Kayıttaki ve dosya kökündeki `verifiedAt` alanını gerçekten kontrol ettiğiniz günle güncelleyin. Sayfa bu kontrol tarihini gösterir.
+6. **`yarismalar/index.html` içindeki `<noscript>` listesi ve `CollectionPage` / `ItemList` JSON-LD verisini de aynı bilgilerle güncelleyin.** Başlık, kaynak URL'si, sıra ve tarih özetleri JSON dosyasıyla tutarlı olmalıdır. Şablonlar üzerinde çalışıyorsanız `fragments/competitions.html` içindeki statik listeyi de eşitleyin.
+7. JSON ve HTML'yi birlikte yükleyip arama, filtre, takip ve takvim indirme işlevlerini kontrol edin. Sadece yeni bir yarışma kaydı eklemek mevcut `/yarismalar/` adresi değişmediği sürece site haritasına yeni bir sayfa eklemeyi gerektirmez.
+
+Yarışma JSON'u `fetch` ile okunur. Geliştirme sırasında sayfayı bir HTTP sunucusundan açın; yerel dosyaya çift tıklanan `file://` görünümü veri yüklemesini engelleyebilir.
+
+## Düzenleme noktaları
+
+| Alan | Dosyalar |
+| --- | --- |
+| Genel görünüm ve gezinme | `assets/site.css`, `assets/site.js` |
+| Robotlu giriş ve kaydırma sahneleri | `index.html`, `assets/cinematic.css`, `assets/cinematic.js`, `assets/tedkod-robot-3d.png` |
+| Oyunlar | `index.html`, `assets/games.css`, `assets/games.js` |
+| Başvuru | `basvuru/index.html`, `assets/application.css`, `assets/application.js` |
+| Yarışmalar | `yarismalar/index.html`, `assets/competitions.css`, `assets/competitions.js`, `assets/data/competitions.json` |
+| Bilgilendirme | `hakkimizda/index.html`, `gizlilik/index.html` |
+| SEO | Sayfaların `<head>` bölümleri, JSON-LD, `robots.txt`, `sitemap.xml` |
+
+Yayın paketi derleme gerektirmeyen hazır HTML dosyalarını içerir. Metinleri düzenlerken ilgili sayfanın `index.html` dosyasını güncellemek gerekir. Sunucuya gönderilen alan adları, soru/cevap sıraları veya oyun kanıtları değiştirilirse mevcut Supabase doğrulamasıyla uyum yeniden değerlendirilmelidir.
+
+## Arama motorları
+
+**TEDKOD**, **TED Trabzon Kod** ve **TED Trabzon Kod Takımı** adları başlıklarda ve ilgili içerikte doğal biçimde kullanılır. Sayfa başlığı, açıklaması, canonical adresi, paylaşım etiketleri ve yapılandırılmış veriler birlikte hazırlanmıştır. Site haritası beş genel sayfayı içerir; öğretmen sayfaları site haritasına alınmaz ve `noindex` taşır.
+
+Mevcut Google Search Console doğrulaması ve alan adının DNS doğrulama kaydı korunmalıdır. Aynı [sitemap.xml](https://konferanstakip.com/sitemap.xml) adresi kullanılır. Yayın sonrası yeni `/yarismalar/` adresi URL Denetimi ile kontrol edilebilir. Bu düzenlemeler dizine eklenme veya belirli bir arama sırası garantisi vermez.
+
+## Bağımlılıklar ve doğrulama
+
+Mevcut Supabase JavaScript v2 SDK adresi korunmuştur. Başvuru, oyun kaydı ve ortak başarı panosu internet bağlantısı gerektirir. Supabase erişilemezse oyunlar oynanabilir; kayıt başarısızlığı açıkça bildirilir.
+
+Manrope yazı tipi yerel dosyadan sunulur; lisansı `assets/fonts/OFL.txt` içindedir. [Yazı tipi kaynağı](https://github.com/google/fonts/tree/main/ofl/manrope), [Supabase istemci belgeleri](https://supabase.com/docs/reference/javascript/initializing), [GitHub Pages belgeleri](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+Doğrulamanın kapsamı ve sınırları `TEST_SONUCLARI.md` içindedir. Kullanıcı için kısa yayın adımları `YAYINA_ALMA_REHBERI.md` dosyasındadır.

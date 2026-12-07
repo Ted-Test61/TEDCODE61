@@ -1,55 +1,71 @@
-# TEDKOD | konferanstakip.com | 11 Aralık 2026
+# TEDKOD 8.1 — Yayına alma rehberi
 
-Bu paket mevcut TEDCODE61 projesinin **tam web yayın dosyalarıdır**. Supabase veritabanındaki öğrenci kayıtlarını taşımaz, silmez veya değiştirmez.
+Yeni paket; robotlu giriş, kaydırma sahneleri, gelişmiş zekâ oyunları ve **Yarışmalar** sayfasını içerir. Mevcut Supabase bağlantısı korunmuştur. **Bu güncelleme için SQL çalıştırman gerekmiyor.**
 
-## Son başvuru
+## 1. Mevcut siteyi yedekle
 
-- 11 Aralık 2026 **Cuma**, saat **23.59.59**, Türkiye saati (`+03:00`).
-- Web: `config.js` + `index.html` + `basvuru.html` güncel.
-- **GEREKLİ:** Veritabanında `submit_application(jsonb)` fonksiyonunun tarihini de aynı güne taşı: ayrı verilen `TEDKOD_11_Aralik_Supabase_Tarih_Guncellemesi.sql` dosyasını Supabase SQL Editor'de çalıştır. `tarih_uygun = true` olmalı.
-- Zekâ oyunlarının kapanış tarihi bu değişiklikten etkilenmez.
+[GitHub deposunu aç](https://github.com/Ted-Test61/TEDCODE61). **Code → Download ZIP** ile mevcut dosyaları indir. Bu, site dosyalarının yedeğidir; Supabase kayıtlarını değiştirmez veya yedeklemez.
 
-## Mevcut GitHub sayfasında anında tarih güncellemesi
+## 2. Yeni ZIP'i bilgisayarında aç
 
-Yalnızca üç dosya gerekir: `index.html`, `basvuru.html`, `config.js`.
-Üçü de GitHub deposunun KÖK dizinindedir. Supabase SQL kodu ayrıca çalıştırılmalıdır.
+Mac'te yeni ZIP'e çift tıkla. İçinde `index.html`, `config.js`, `assets`, `admin`, `basvuru`, `hakkimizda`, `gizlilik` ve **`yarismalar`** gibi dosya ve klasörleri görmelisin.
 
-## konferanstakip.com üzerinde yayına alma (GitHub Pages)
+**GitHub'a ZIP'in kendisini yükleme. İçinden çıkan dosya ve klasörleri yükle.** ZIP'i depoya eklemek içeriğini açıp siteyi yayımlamaz.
 
-**Ön koşul:** Alan adının DNS ayarlarına erişebiliyor olmalısın. Bu paket bir alan adını satın almaz veya DNS'i kendiliğinden değiştirmez. `konferanstakip.com` üzerinde mevcut web sitesi varsa aşağıdaki `@` A kayıtları onu TEDKOD'a yönlendirir; önce yedek al. E-posta MX/TXT kayıtlarını değiştirme.
+## 3. Dosyaları birlikte yükle
 
-1. [GitHub deposu](https://github.com/Ted-Test61/TEDCODE61) -> Settings -> Pages.
-2. **Custom domain** alanına `konferanstakip.com` gir ve Save. Alan adı doğrulaması (verify) önerilir. Projede GitHub Actions ile yayın yapılıyor: GitHub rehberine göre CNAME dosyası tek başına yeterli değildir; Pages ayarını da kaydetmelisin.
-3. Alan adını satın aldığın kuruluşun **DNS yönetiminde** kök alan (`@`) için şu dört A kaydını ayarla:
-   - `185.199.108.153`
-   - `185.199.109.153`
-   - `185.199.110.153`
-   - `185.199.111.153`
-4. İsteğe bağlı `www` için CNAME: `www` -> `ted-test61.github.io` (sonuna `/TEDCODE61` ekleme).
-5. DNS kayıtlarında kök alan için eski, çelişen A/AAAA/ALIAS/ANAME kayıtları varsa sağlayıcıyla kontrol ederek düzelt. **MX ve TXT e-posta kayıtlarını silme.** DNS yayılımı biraz sürebilir.
-6. GitHub Actions -> Deploy static content to Pages yeşil başarı olmalı. Settings -> Pages'te **Enforce HTTPS** etkinleştirilebilir duruma geldiğinde aç.
-7. Tarayıcıda `https://konferanstakip.com/` ve `https://konferanstakip.com/basvuru.html` adreslerini doğrula.
-8. Supabase Authentication -> URL Configuration: E-posta bağlantıları/şifre sıfırlama veya OAuth kullanıyorsan Site URL ve gerekli Redirect URLs'i `https://konferanstakip.com` alan adına göre düzenle. Parola ile oturum açmada çalışır durumdaki mevcut Supabase Auth/RLS'yi değiştirme.
+1. GitHub'da `Ted-Test61/TEDCODE61` deposunun **main** dalını aç.
+2. Mevcut `index.html` dosyasının bulunduğu ana dizinde **Add file → Upload files** seç.
+3. Açtığın paketin **içindeki dosya ve klasörleri**, klasör yapısını koruyarak sürükle. Paketi çevreleyen üst klasörü sürükleme.
+4. Yükleme listesinde özellikle şu dosyaların bulunduğunu kontrol et:
 
-## Yayınlanan sayfalar
+   - `yarismalar/index.html`
+   - `assets/data/competitions.json`
+   - `assets/tedkod-robot-3d.png`
+   - `assets/competitions.js` ve `assets/competitions.css`
+   - `assets/cinematic.js` ve `assets/cinematic.css`
+   - `hakkimizda/index.html`, `basvuru/index.html`, `gizlilik/index.html`
 
-- Ana sayfa: https://konferanstakip.com/
-- Hakkımızda: https://konferanstakip.com/hakkimizda.html
-- Proje Rehberi: https://konferanstakip.com/#proje-yolu
-- Zekâ Oyunları: https://konferanstakip.com/#zeka-arenasi
-- Başvuru: https://konferanstakip.com/basvuru.html
-- Gizlilik: https://konferanstakip.com/gizlilik.html
-- Öğretmen başvuru yönetimi: https://konferanstakip.com/admin/
-- Oyun yönetimi: https://konferanstakip.com/admin/oyunlar.html
+5. Açıklamaya **TEDKOD 8.1 site güncellemesi** yazıp **Commit changes** seç.
 
-Öğretmen bağlantısı site menüsünde görünmez; asıl koruma Supabase Auth + RLS kurallarıdır. Öğrencilerin tam adları anonim başarı panosunda görünmemelidir.
+Aynı isimli dosyalar güncellenir. Mevcut GitHub Pages ayarını, `.github/workflows/static.yml` iş akışını, `CNAME` dosyasını ve alan adı ayarlarını koru. Paket iş akışının aynı kopyasını da içerir; Mac'te `.github` klasörü görünmese bile depodaki mevcut iş akışı çalışmaya devam eder.
 
-## Canlı kontrol
+## 4. Yayını kontrol et
 
-- Ana sayfa yeni tarih: **11 Aralık 2026 Cuma 23.59**.
-- Başvuru sayfasındaki sayaç ve tarih aynı günü göstermeli.
-- SQL `tarih_uygun=true` sonucunu vermeli. Bu doğrulama olmadan başvuru kabulünün çalıştığı varsayılmamalı.
-- 3 oyun, kazanan kaydı, anonim liste ve öğretmen paneli mevcut Supabase fonksiyonlarıyla çalışmalı.
-- Sitenin alan adı sahipliği ve DNS/SSL erişimi bu pakette doğrulanmadı.
+Depoda **Actions** sekmesini aç. Son Pages iş akışı başarılı olduğunda [ana sayfayı aç](https://konferanstakip.com/). Eski görünüm kalırsa özel tarayıcı penceresinden yeniden kontrol et.
 
-Referans: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+| Kontrol | Adres |
+| --- | --- |
+| Robotlu ana sayfa ve kaydırma sahneleri | [konferanstakip.com](https://konferanstakip.com/) |
+| Yarışma rehberi | [/yarismalar/](https://konferanstakip.com/yarismalar/) |
+| Hakkımızda | [/hakkimizda/](https://konferanstakip.com/hakkimizda/) |
+| Öğrenci başvurusu | [/basvuru/](https://konferanstakip.com/basvuru/) |
+| Zekâ oyunları | [Zekâ arenası](https://konferanstakip.com/#zeka-arenasi) |
+| Öğretmen başvuruları | [/admin/](https://konferanstakip.com/admin/) |
+| Öğretmen oyun kazananları | [/admin/oyunlar.html](https://konferanstakip.com/admin/oyunlar.html) |
+
+Oyunlarda Keşif/Meydan okuma seçimini, robot komutlarını ve matriste not modunu kontrol et. İstersen ana sayfadaki **Hareketi azalt** düğmesini kullan. Öğretmen girişi öğrenci menüsünde yer almaz; yukarıdaki doğrudan adresle açılır.
+
+## 5. Yarışmalar bölümünü dene
+
+İlk listede beş program bulunur. Arama yap, filtre seç ve bir yarışmada **Takip et** düğmesine bas. **Takip ettiklerim** sekmesinde görünmelidir. Takip listesi yalnızca aynı tarayıcıda saklanır; yarışmaya resmî başvuru yapmaz.
+
+**Takvime ekle**, kesin başvuru tarihi olan kartlarda takvim dosyası indirir. Turnuva günü ile son başvuru tarihi ayrı gösterilir. Takvim bilgileri **7 Aralık 2026** tarihinde kontrol edilmiştir; bu liste kendiliğinden yeni duyuruları çekmez.
+
+Yeni bir duyuru geldiğinde `assets/data/competitions.json` dosyasını ve `yarismalar/index.html` içindeki statik liste/yapılandırılmış verileri birlikte güncelle. Ayrıntılı düzenleme adımları `README.md` dosyasındadır.
+
+## 6. Google tarafını kontrol et
+
+Mevcut Search Console doğrulamanı ve Google TXT kaydını koru. Site haritası aynı adrestedir: [sitemap.xml](https://konferanstakip.com/sitemap.xml).
+
+Harita artık ana sayfa, hakkımızda, yarışmalar, başvuru ve gizlilik olmak üzere beş temiz adresi içerir. Search Console'da mevcut site haritasının durumunu kontrol et; yeni [yarışmalar adresini](https://konferanstakip.com/yarismalar/) URL Denetimi'nden inceleyebilirsin. Sayfa başlıklarında ve içerikte **TED Trabzon Kod** doğal biçimde kullanılır. Google sonuçlarının güncellenmesi zaman alabilir; belirli bir sıralama garanti edilmez.
+
+## Kısa sorun giderme
+
+- **Bir sayfa 404 veriyor:** İlgili klasörün içinde gerçekten `index.html` olduğuna bak. Özellikle `yarismalar/index.html` dosyasını kontrol et. Yalnızca ZIP yüklemek yeterli değildir.
+- **Yarışma listesi yüklenmiyor:** `assets/data/competitions.json` dosyasının da yüklendiğini kontrol et.
+- **Robot veya görünüm eksik:** `assets` klasörünü tüm alt klasörleriyle yükle; özellikle `tedkod-robot-3d.png` dosyasını kontrol et.
+- **Oyun oynanıyor ama kayıt alınamıyor:** Ekrandaki hata mesajını ve internet bağlantısını kontrol et. Kayıt için aynı Supabase projesindeki mevcut fonksiyonlar kullanılır.
+- **Başvuru kapalı görünüyor:** Seçme tarihi **11 Aralık 2026 Cuma, Türkiye saatiyle 23.59.59** olarak korunmuştur. Tarih ve sunucu yanıtı birlikte değerlendirilir; yalnızca ekrandaki tarihi değiştirmek sunucu sınırını değiştirmez.
+
+Mevcut Supabase projesini veya tablolarını yeniden kurma. Yeni dosyalar GitHub'a yüklenip Pages yayını tamamlandığında canlı site yeni sürüme geçer. Testlerin kapsamını `TEST_SONUCLARI.md` dosyasında görebilirsin.
