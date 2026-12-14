@@ -1,0 +1,7 @@
+TEDKOD - GitHub 31 Aralik 2026 guncellemesi
+
+ONCE SUPABASE: TEDKOD_Supabase_31_Aralik.sql dosyasini SQL Editor uzerinden calistirin.
+SONRA GITHUB: Bu ZIP icindeki yedi dosyayi Ted-Test61/TEDCODE61 deposunda ayni klasor yollarina yukleyin.
+GitHub Pages Actions isleminin basarili oldugunu dogrulayin.
+Bu paket mevcut Supabase publishable config degerini korur. Secret/service_role anahtari bulunmaz.
+NOT: Eski basvurular silinmez. Resmi MET yarisma adi henuz dogrulanmadi.
